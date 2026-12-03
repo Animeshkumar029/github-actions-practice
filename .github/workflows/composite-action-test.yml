@@ -1,0 +1,17 @@
+on : [push]
+
+jobs : 
+    hello-world-job : 
+        runs-on : unbuntu-latest
+        name :  A job to show composite action in play
+        steps : 
+            - uses : actions/checkout@v6
+            - id : foo
+              uses : Animeshkumar027/actions/hello-world-composite-action@main
+              with : 
+                who-to-greet : 'Peaceeee'
+
+            - run : echo random number "$RANDOM_NUMBER"
+              shell : bash 
+              env :
+                RANDOM_NUMBER : ${{steps.foo.outputs.random_number}} 
