@@ -2,7 +2,7 @@ on : [push, pull_request]
 
 jobs : 
     print_repo_details :
-        runs-on : ubuntu_latest
+        runs-on : ubuntu-latest
         name : A job to print the repo details
         steps : 
             - run : echo "Repo name is ${{github.repository}}"
