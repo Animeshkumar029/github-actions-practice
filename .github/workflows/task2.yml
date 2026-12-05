@@ -12,16 +12,16 @@ jobs :
         runs-on : ubuntu-latest
         steps :
             - name : local enviornment
-              if : ${{inputs.environment == 'local'}} 
+              if : ${{inputs.environment == 'LOCAL'}} 
               run : echo "This is local environment" 
               shell : bash
 
             - name : production environment
-              if : ${{inputs.environment == 'prodution'}}
+              if : ${{inputs.environment == 'PRODUCTION'}}
               run : echo "This is production environment"
               shell : bash 
 
             - name : testing envrionment
-              if : ${{inputs.environment == 'testing'}}
+              if : ${{inputs.environment == 'TESTING'}}
               run : echo "this is testing environment"
               shell : bash
