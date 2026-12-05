@@ -1,0 +1,20 @@
+on : [push, pull_request]
+
+jobs : 
+    print_repo_details :
+        runs-on : ubuntu_latest
+        name : A job to print the repo details
+        steps : 
+            - run : echo "Repo name is ${{github.repository}}"
+              shell : bash 
+
+            - run : echo "Branch name is  $GITHUB_REF_NAME"  
+              shell : bash 
+
+            - run : echo "Actor name is $GITHUB_ACTOR"
+              shell : bash
+
+
+            - run : echo "Job is completed"
+              shell : bash
+
