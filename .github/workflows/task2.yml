@@ -1,0 +1,27 @@
+on : 
+    workflow_dispatch : 
+        inputs :
+            environment : 
+                required : true
+                description : Environment where job will run 
+                default : local 
+    
+
+jobs :
+    running_as_per_the_evironment_set :
+        runs-on : ubuntu-latest
+        steps :
+            - name : local enviornment
+              if : ${{inputs.environment == 'local'}} 
+              run : echo "This is local environment" 
+              shell : bash
+
+            - name : production environment
+              if : ${{inputs.environment == 'prodution'}}
+              run : echo "This is production environment"
+              shell : bash 
+
+            - name : testing envrionment
+              if : ${{inputs.environment == 'testing'}}
+              run : echo "this is testing environment"
+              shell : bash
