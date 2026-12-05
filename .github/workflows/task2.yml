@@ -4,7 +4,12 @@ on :
             environment : 
                 required : true
                 description : Environment where job will run 
-                default : local 
+                default : LOCAL
+                type : choice
+                options :
+                    - LOCAL 
+                    - TESTING
+                    - PRODUCTION 
     
 
 jobs :
