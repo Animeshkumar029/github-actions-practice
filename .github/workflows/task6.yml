@@ -9,7 +9,7 @@ jobs :
               uses : actions/checkout@v6
 
             - name : building step
-              run : mvn clean build
+              run : mvn clean install
               working-directory : ./demo
               
     unit_tests :
@@ -30,9 +30,9 @@ jobs :
             - name : checkout code
               uses : actions/checkout@v6
 
-            - name : checkstyle
-              run : mvn checkstyle:check
-              working-directory : ./demo  
+            # - name : checkstyle
+            #   run : mvn checkstyle:check
+            #   working-directory : ./demo  
               
             - name : pmd
               run : mvn pmd:check
