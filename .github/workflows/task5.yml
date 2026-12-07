@@ -1,0 +1,24 @@
+on : [push]
+
+jobs : 
+    Using_matrix_strategy :
+        runs-on : ubuntu-latest
+        strategy : 
+            fail-fast : true
+            matrix : 
+                versions : [17,21,25]
+
+        steps :
+            - name : checkout 
+              uses : actions/checkout@v6
+
+            - name : jdk setup
+              uses : actions/setup-java@v5
+              with :
+                distributions: temurin
+                java-versions : ${{matrix.versions}}  
+
+            - name : app build 
+              run : mvn clean install   
+              working-directory : ./demo 
+
