@@ -1,0 +1,45 @@
+on : push
+
+jobs : 
+    Upload_build_artifact :
+        runs-on : ubuntu-latest
+        timeout-minutes : 16
+
+        steps :
+
+            - name : checkout repository
+              uses : actions/checkout@v6
+
+            - name : jdk setup
+              uses : actions/setup-java@v5
+              with :
+                distribution : temurin
+                java-version : '17'
+                cache: maven
+
+
+            - name : Build spring boot application 
+              run : mvn clean install
+
+            - name : upload jar
+              uses : actions/upload-artifact@v7
+              with : 
+                name : new name 
+                path : targets/*.jar
+                retention-days : 5
+
+            - name : upload test report
+              if: always()
+              uses : actions/upload-artifact@v7
+              with : 
+                name: test reports
+                path : target/surefire-reports/
+                if-no-file-found : ignore
+                retention-days : 5   
+                
+
+                
+                  
+
+
+              
