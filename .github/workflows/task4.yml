@@ -20,7 +20,7 @@ jobs :
 
             - name : debug step 
               run : |
-                echo "current directoty"
+                echo "current directory"
                 pwd
 
                 echo "repository content"
@@ -32,12 +32,13 @@ jobs :
 
             - name : Build spring boot application 
               run : mvn clean install
+              working-directory : ./demo
 
             - name : upload jar
               uses : actions/upload-artifact@v7
               with : 
                 name : new name 
-                path : targets/*.jar
+                path : ./demo/target/*.jar
                 retention-days : 5
 
             - name : upload test report
@@ -45,7 +46,7 @@ jobs :
               uses : actions/upload-artifact@v7
               with : 
                 name: test reports
-                path : target/surefire-reports/
+                path : ./demo/target/surefire-reports/
                 if-no-file-found : ignore
                 retention-days : 5   
                 
