@@ -18,6 +18,18 @@ jobs :
                 cache: maven
 
 
+            - name : debug step 
+              run : |
+                echo "current directoty"
+                pwd
+
+                echo "repository content"
+                ls -la
+
+                echo  "finding pom.xml"
+                find . -name pom.xml
+
+
             - name : Build spring boot application 
               run : mvn clean install
 
