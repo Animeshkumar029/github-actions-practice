@@ -15,8 +15,8 @@ jobs :
             - name : jdk setup
               uses : actions/setup-java@v5
               with :
-                distributions: temurin
-                java-versions : ${{matrix.versions}}  
+                distribution: temurin
+                java-version : ${{matrix.versions}}  
 
             - name : app build 
               run : mvn clean install   
