@@ -5,7 +5,7 @@ jobs :
         runs-on : ubuntu-latest
         timeout-minutes : 15
 
-        
+
         steps :
             - name: checkout 
               uses : actions/checkout@v6
@@ -19,6 +19,7 @@ jobs :
 
             - name : package
               run : mvn clean package -DskipTests
+              working-directory : ./demo
 
             - name : Notify on test failure
               if : failure()
