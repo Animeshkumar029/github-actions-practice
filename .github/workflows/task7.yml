@@ -13,6 +13,6 @@ jobs :
         runs-on : ubuntu-latest
         steps  : 
             - name : jdk setup
-              uses : actions/setup-jdk@v7
+              uses : actions/jdk-setup@v7
               with :
                 java-version : ${{ inputs.version }}
