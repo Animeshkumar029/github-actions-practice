@@ -5,6 +5,6 @@ jobs :
         runs-on : ubuntu-latest
         steps : 
             - name : calling task7 reusable workflow 
-              uses : $/.github/workflows/task7.yml
+              uses : ./.github/workflows/task7.yml
               with : 
                 version : 21
