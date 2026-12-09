@@ -1,0 +1,18 @@
+on : 
+    workflow_call : 
+        inputs : 
+            version : 
+                required : true
+                default : 17
+                type : number
+
+
+
+jobs : 
+    reusable_worflow_demostration : 
+        runs-on : ubuntu-latest
+        steps  : 
+            - name : jdk setup
+              uses : actions/setup-jdk@v7
+              with :
+                java-version : ${{ inputs.version }}
